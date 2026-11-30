@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"awesome-ai-agents/internal/contributions"
 	"awesome-ai-agents/internal/projectdata"
 )
 
@@ -62,10 +63,7 @@ func main() {
 }
 
 func fetch(root string) error {
-	repository := os.Getenv("GITHUB_REPOSITORY")
-	if repository == "" {
-		repository = "slavakurilyak/awesome-ai-agents"
-	}
+	repository := contributions.CatalogRepository()
 	if !repoID.MatchString(repository) {
 		return errors.New("GITHUB_REPOSITORY must be owner/repo")
 	}
