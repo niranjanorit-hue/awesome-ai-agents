@@ -17,14 +17,21 @@ import (
 func main() {
 	projectName := flag.String("project", "", "live-check only this exact project name")
 	all := flag.Bool("all", false, "live-check every project (explicit full-catalog audit)")
+	offline := flag.Bool("offline", false, "run only local structural checks (no network); used by CI")
 	flag.Parse()
 	if flag.NArg() != 0 {
 		fmt.Fprintln(os.Stderr, "ERROR: unexpected positional arguments")
 		os.Exit(2)
 	}
 	name := strings.TrimSpace(*projectName)
-	if (name != "") == *all {
-		fmt.Fprintln(os.Stderr, "ERROR: specify exactly one of --project <name> or --all")
+	selected := 0
+	for _, set := range []bool{name != "", *all, *offline} {
+		if set {
+			selected++
+		}
+	}
+	if selected != 1 {
+		fmt.Fprintln(os.Stderr, "ERROR: specify exactly one of --project <name>, --all, or --offline")
 		os.Exit(2)
 	}
 	root := projectdata.Root()
@@ -50,6 +57,10 @@ func main() {
 	if err := contributions.Validate(data, creditData); err != nil {
 		fmt.Fprintln(os.Stderr, "ERROR: contribution data:", err)
 		os.Exit(1)
+	}
+	if *offline {
+		fmt.Printf("Valid project data: %d projects structurally valid (offline: categories and contribution credits checked, no live forge requests)\n", len(data.Agents))
+		return
 	}
 	projectIndexes := make([]int, 0, len(data.Agents))
 	if *all {
