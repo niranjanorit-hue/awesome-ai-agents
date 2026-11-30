@@ -198,7 +198,10 @@ func Validate(d Data) error {
 			_, _, canonical, _ := ForgeRepository(p.Sources[0].SourceURL)
 			identity += "\x00" + strings.ToLower(canonical)
 		}
-		if old, exists := ids[strings.ToLower(p.ID)]; exists && old != identity {
+		if old, exists := ids[strings.ToLower(p.ID)]; exists {
+			if old == identity {
+				return fmt.Errorf("agents[%d] (%s) is a duplicate entry: id %q is already listed; add extra categories to the existing entry instead", i, p.Project, p.ID)
+			}
 			return fmt.Errorf("agents[%d] (%s).id %q conflicts with another project", i, p.Project, p.ID)
 		}
 		ids[strings.ToLower(p.ID)] = identity
@@ -285,4 +288,39 @@ func ForgeRepository(raw string) (forge, path, canonical string, ok bool) {
 	path = strings.TrimSuffix(path, ".git")
 	canonical = strings.TrimSuffix(canonical, ".git")
 	return forge, path, canonical, true
+}
+
+// LoadCategoryNames returns the category names defined in awesome-categories.yaml.
+func LoadCategoryNames(path string) ([]string, error) {
+	var raw []struct {
+		Category string `yaml:"category"`
+	}
+	if err := ReadYAML(path, &raw); err != nil {
+		return nil, err
+	}
+	names := make([]string, 0, len(raw))
+	for _, c := range raw {
+		if name := strings.TrimSpace(c.Category); name != "" {
+			names = append(names, name)
+		}
+	}
+	return names, nil
+}
+
+// ValidateCategories reports the first project that uses a category missing
+// from the defined list, so typos and retired categories are caught before
+// they show up as stray sections in the README.
+func ValidateCategories(d Data, known []string) error {
+	defined := make(map[string]bool, len(known))
+	for _, name := range known {
+		defined[name] = true
+	}
+	for i, p := range d.Agents {
+		for _, c := range p.Categories {
+			if !defined[c] {
+				return fmt.Errorf("agents[%d] (%s) uses category %q, which is not defined in awesome-categories.yaml", i, p.Project, c)
+			}
+		}
+	}
+	return nil
 }

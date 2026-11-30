@@ -1,19 +1,66 @@
 <p align="center">
-  <img src="https://github.com/slavakurilyak/awesome-ai-agents/assets/6625584/f37cd4ef-84e7-424d-93d7-40a3086e3c95" height="300" alt="Awesome List of AI Agents" />
+  <img src="assets/banner.png" width="820" alt="My AI Agents Atlas: a curated, validated map of open-source agentic AI" />
 </p>
-<h1 align="center">Awesome List of AI Agents</h1>
+<h1 align="center">My AI Agents Atlas</h1>
 <p align="center">
-    🔗 Follow Slava for more agentic AI resources
+  A curated, validated map of open-source agentic AI projects: agents, frameworks, MCP servers, memory, evals, observability and more.
 </p>
 <p align="center">
-<a href="https://twitter.com/slavakurilyak">🐦 Twitter</a> | <a href="https://linkedin.com/in/slavakurilyak">💼 LinkedIn</a> | <a href="https://github.com/slavakurilyak">🐙 Github</a>
+  <a href="https://github.com/niranjanorit-hue/awesome-ai-agents/actions/workflows/ci.yml"><img src="https://github.com/niranjanorit-hue/awesome-ai-agents/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
 </p>
 
-This project tracks useful agentic AI projects, curated by Slava Kurilyak
+> Based on [awesome-ai-agents](https://github.com/slavakurilyak/awesome-ai-agents) by [Slava Kurilyak](https://github.com/slavakurilyak), licensed under the MIT License.
+
+**Maintained by NIRANJAN ([@niranjanorit-hue](https://github.com/niranjanorit-hue))**
+
+## 👋 What this is
+
+I keep coming back to the same question: *which agent tools are actually real, open, and still being worked on?* This repository is my answer. It is a catalog of open-source agentic AI projects where every listing has its own public repository on GitHub, GitLab.com, or Codeberg, and the whole README is generated from one validated dataset (`awesome-agents.json`), so it never drifts from the data.
 
 Each listing shows the original submitter and current maintainers when they are supported by evidence. “Not yet recovered” or “not yet verified” means the role has not been established from the records reviewed so far; repository ownership is shown separately and does not imply maintainership.
 
-Listings require a public project repository on GitHub, GitLab.com, or Codeberg. No specific license is required. Hosted products without their own qualifying repository are not listed.
+## 💡 Why I'm building on it
+
+Slava Kurilyak's list is one of the most thorough agent catalogs out there, with real curation rules and tooling behind it. I forked it to:
+
+- **Keep the data trustworthy.** Duplicate entries and undefined categories now fail validation, and CI checks every change.
+- **Make it fork-friendly.** The contribution tooling now works in any copy of the repository, not only the original.
+- **Add my own lens over time.** Better discovery for builders who want to pick a framework or MCP server quickly (see the roadmap).
+
+## 🛠️ Setup
+
+You only need [Go 1.23+](https://go.dev/dl/).
+
+```shell
+git clone https://github.com/niranjanorit-hue/awesome-ai-agents.git
+cd awesome-ai-agents
+
+go test ./...                            # run the unit tests
+go run ./cmd/validate-data --offline     # validate the whole catalog, no network
+go run ./cmd/generate-readme             # rebuild README.md from the data
+```
+
+Optional live checks for a single project (these call the forge APIs; `GITHUB_TOKEN` raises rate limits):
+
+```shell
+go run ./cmd/verify-forge-repositories --project "Project name"
+go run ./cmd/validate-data --project "Project name"
+GITHUB_TOKEN="your_token" go run ./cmd/update-github-stars
+```
+
+See [scripts/README.md](scripts/README.md) for every command, and [CONTRIBUTING.md](CONTRIBUTING.md) for the listing rules. To edit the README, change `README.template.md` or the data files and regenerate; CI fails if `README.md` is out of date.
+
+## 🗺️ Roadmap
+
+- [x] CI on every push and PR: gofmt, vet, tests, offline catalog validation, README freshness
+- [x] Reject duplicate entries and undefined categories
+- [x] Configurable catalog repository (`CATALOG_REPOSITORY`) so forks can credit their own issues and PRs
+- [ ] Scheduled workflow to refresh GitHub stars and open a PR with the changes
+- [ ] Weekly link-health check that flags archived or unreachable repositories
+- [ ] Filter tags for language, license and self-hostable projects
+- [ ] A searchable static site generated from `awesome-agents.json`
+- [ ] Monthly "new and rising" digest
 
 ## 🧭 Browse by Category
 
@@ -608,7 +655,7 @@ Pick a category, open it, and choose a project to jump straight to its listing. 
 </details>
 
 <details>
-<summary>💻 Operating System (OS) (10)</summary>
+<summary>💻 Operating System (OS) (9)</summary>
 <ul>
 <li><a href="#archon-os">Archon OS</a></li>
 <li><a href="#corvinos">CorvinOS</a></li>
@@ -701,7 +748,7 @@ Pick a category, open it, and choose a project to jump straight to its listing. 
 </details>
 
 <details>
-<summary>🔧 Tool Calling (Function Calling) (36)</summary>
+<summary>🔧 Tool Calling (Function Calling) (40)</summary>
 <ul>
 <li><a href="#agent-trust-stack-mcp-server">Agent Trust Stack MCP Server</a></li>
 <li><a href="#agent-body">Agent-Body</a></li>
@@ -720,6 +767,9 @@ Pick a category, open it, and choose a project to jump straight to its listing. 
 <li><a href="#gcf-graph-compact-format">GCF (Graph Compact Format)</a></li>
 <li><a href="#github-mcp-server">GitHub MCP Server</a></li>
 <li><a href="#kubestellar-console">KubeStellar Console</a></li>
+<li><a href="#langchain-js-tools">LangChain JS Tools</a></li>
+<li><a href="#langchain-tools">LangChain Tools</a></li>
+<li><a href="#llamaindex-tools">LlamaIndex Tools</a></li>
 <li><a href="#local-agent">Local Agent</a></li>
 <li><a href="#mcp-slim">mcp-slim</a></li>
 <li><a href="#model-context-protocol">Model Context Protocol</a></li>
@@ -735,6 +785,7 @@ Pick a category, open it, and choose a project to jump straight to its listing. 
 <li><a href="#strata">Strata</a></li>
 <li><a href="#submilli">Submilli</a></li>
 <li><a href="#theloop">theloop</a></li>
+<li><a href="#typechat">TypeChat</a></li>
 <li><a href="#unified-ai-system">Unified AI System</a></li>
 <li><a href="#verified-action-protocol">Verified Action Protocol</a></li>
 <li><a href="#weave">Weave</a></li>
@@ -1023,17 +1074,7 @@ Pick a category, open it, and choose a project to jump straight to its listing. 
 </ul>
 </details>
 
-<details>
-<summary>Function Calling (4)</summary>
-<ul>
-<li><a href="#langchain-js-tools">LangChain JS Tools</a></li>
-<li><a href="#langchain-tools">LangChain Tools</a></li>
-<li><a href="#llamaindex-tools">LlamaIndex Tools</a></li>
-<li><a href="#typechat">TypeChat</a></li>
-</ul>
-</details>
-
-**Building an AI agent?** [Hire Slava](https://cal.com/slavakurilyak/discovery-call) · [Submit your project with the optional curation skill](https://github.com/slavakurilyak/awesome-ai-agents/tree/main/skills/awesome-ai-agents-curation)
+**Building an AI agent?** [Submit your project](https://github.com/niranjanorit-hue/awesome-ai-agents/issues/new?template=project-submission.yml) · [Use the optional curation skill](skills/awesome-ai-agents-curation)
 
 **Wait But Why**
 
@@ -4565,7 +4606,7 @@ Here's an awesome list of AI agents:
 <div><a href="https://github.com/langchain-ai/langchainjs"><img src="https://img.shields.io/badge/Repository-Public-green" alt="Repository verification"></a> <a href="https://github.com/langchain-ai/langchainjs"><img src="https://img.shields.io/github/stars/langchain-ai/langchainjs?style=social" alt="GitHub stars"></a></div>
 <p class="project-provenance"><strong>Submitted by:</strong> <em>not yet recovered from repository history</em> · <strong>Maintained by:</strong> <em>not yet verified</em> · <strong>Repository owner:</strong> <a href="https://github.com/langchain-ai">@langchain-ai</a></p>
 <p>⭐ 18,246 stars · Growth: 9d +19 stars (+0.1%)</p>
-<p> Function Calling</p>
+<p>🔧 Tool Calling (Function Calling)</p>
 
 <p>Langchain features VectorDBQAChain, which integrates LLMs and vector databases into agent tools for enhanced question-answering capabilities by leveraging data ingested into vector stores</p>
 
@@ -4576,7 +4617,7 @@ Here's an awesome list of AI agents:
 <div><a href="https://github.com/langchain-ai/langchain/"><img src="https://img.shields.io/badge/Repository-Public-green" alt="Repository verification"></a> <a href="https://github.com/langchain-ai/langchain/"><img src="https://img.shields.io/github/stars/langchain-ai/langchain?style=social" alt="GitHub stars"></a></div>
 <p class="project-provenance"><strong>Submitted by:</strong> <em>not yet recovered from repository history</em> · <strong>Maintained by:</strong> <em>not yet verified</em> · <strong>Repository owner:</strong> <a href="https://github.com/langchain-ai">@langchain-ai</a></p>
 <p>⭐ 147,421 stars · Growth: 9d +363 stars (+0.2%)</p>
-<p> Function Calling</p>
+<p>🔧 Tool Calling (Function Calling)</p>
 
 <p>Langchain integrates various providers like Anthropic, AWS, and OpenAI, and offers tools for components such as LLMs, chat models, and data analysis, supporting functionalities from Alpha Vantage to YouTube</p>
 
@@ -4742,7 +4783,7 @@ Here's an awesome list of AI agents:
 <div><a href="https://github.com/run-llama/llama_index"><img src="https://img.shields.io/badge/Repository-Public-green" alt="Repository verification"></a> <a href="https://github.com/run-llama/llama_index"><img src="https://img.shields.io/github/stars/run-llama/llama_index?style=social" alt="GitHub stars"></a></div>
 <p class="project-provenance"><strong>Submitted by:</strong> <em>not yet recovered from repository history</em> · <strong>Maintained by:</strong> <em>not yet verified</em> · <strong>Repository owner:</strong> <a href="https://github.com/run-llama">@run-llama</a></p>
 <p>⭐ 52,404 stars · Growth: 9d +84 stars (+0.2%)</p>
-<p> Function Calling</p>
+<p>🔧 Tool Calling (Function Calling)</p>
 
 <p>LlamaIndex offers a variety of tools for building data agents, with top downloads including IonicShoppingToolSpec, OpenAPIToolSpec, WikipediaToolSpec, GmailToolSpec, and GoogleCalendarToolSpec, enabling seamless integration with user-defined functions, query engines, and third-party services</p>
 
@@ -7432,7 +7473,7 @@ Here's an awesome list of AI agents:
 <div><a href="https://github.com/microsoft/TypeChat"><img src="https://img.shields.io/badge/Repository-Public-green" alt="Repository verification"></a> <a href="https://github.com/microsoft/TypeChat"><img src="https://img.shields.io/github/stars/microsoft/TypeChat?style=social" alt="GitHub stars"></a></div>
 <p class="project-provenance"><strong>Submitted by:</strong> <em>not yet recovered from repository history</em> · <strong>Maintained by:</strong> <em>not yet verified</em> · <strong>Repository owner:</strong> <a href="https://github.com/microsoft">@microsoft</a></p>
 <p>⭐ 8,689 stars · Growth: 9d +2 stars (+0.0%)</p>
-<p> Function Calling</p>
+<p>🔧 Tool Calling (Function Calling)</p>
 
 <p>TypeChat is a library that facilitates building natural language interfaces by using schema engineering as an alternative to traditional function calling in LLMs, avoiding JSON schema-based constraints</p>
 
@@ -7790,33 +7831,29 @@ Here's an awesome list of AI agents:
 <p><a href="https://github.com/zooid-ai/zooid">github</a></p>
 </div>
 
-## 🙋‍♂️ Hire Me
+## 🤝 Contributing
 
-Do you want to develop a custom agentic AI solution or looking launch your own AI agent?
+New projects are welcome; there is no minimum star count.
 
-[Schedule a discovery call](https://cal.com/slavakurilyak/discovery-call) with me
+1. **Submit a project**: [open a project submission issue](https://github.com/niranjanorit-hue/awesome-ai-agents/issues/new?template=project-submission.yml). The optional [curation skill](skills/awesome-ai-agents-curation) can help prepare evidence and details.
+2. **Contribute directly**: follow the [contribution guide](CONTRIBUTING.md), then fork this repository and open a pull request.
+3. **Star the repository** if it saves you time. It helps others find it.
 
-Disclaimer: Slava Kurilyak is the Founder/CEO at Produvia
+## 🙏 Credits and license
 
-At Produvia, we partner with $7M+ in revenue brands to develop custom AI agents
+- Original project: [slavakurilyak/awesome-ai-agents](https://github.com/slavakurilyak/awesome-ai-agents), created and curated by **Slava Kurilyak** ([@slavakurilyak](https://github.com/slavakurilyak)), and all of its contributors.
+- Fork maintainer: **NIRANJAN** ([@niranjanorit-hue](https://github.com/niranjanorit-hue)).
+- Every listed project is credited to its submitter in `contributions.json`.
 
-Building an AI agent project? [Prepare a project submission with the optional curation skill](https://github.com/slavakurilyak/awesome-ai-agents/tree/main/skills/awesome-ai-agents-curation). New projects are welcome; there is no minimum star count.
-
-## ❤️ Show Your Support
-
-To express your support, you can take the following actions:
-
-1. **Star the Repository**: This helps increase its visibility.
-2. **Submit a Project**: Founders can [open a project submission issue](https://github.com/slavakurilyak/awesome-ai-agents/issues/new?template=project-submission.yml); the optional skill can help prepare evidence and details.
-3. **Contribute Directly**: Follow the [contribution guide](CONTRIBUTING.md), then fork this repository and submit a pull request.
+Released under the [MIT License](LICENSE). The original copyright notice is kept unchanged; see [NOTICE](NOTICE) and [AUTHORS](AUTHORS).
 
 ## 🚀 Star History
 
-<a href="https://star-history.com/#slavakurilyak/awesome-ai-agents&Date">
+<a href="https://star-history.com/#niranjanorit-hue/awesome-ai-agents&Date">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=slavakurilyak/awesome-ai-agents&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=slavakurilyak/awesome-ai-agents&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=slavakurilyak/awesome-ai-agents&type=Date" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=niranjanorit-hue/awesome-ai-agents&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=niranjanorit-hue/awesome-ai-agents&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=niranjanorit-hue/awesome-ai-agents&type=Date" />
  </picture>
 </a>
 

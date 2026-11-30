@@ -10,6 +10,12 @@ These Go commands maintain the Awesome AI Agents data and README. Run them from 
 go run ./cmd/validate-data --project "Project name"
 ```
 
+To check only the local structure of the whole catalog (required fields, duplicate entries, defined categories, and contribution credits) without any network requests, use offline mode. CI runs this on every push and pull request.
+
+```shell
+go run ./cmd/validate-data --offline
+```
+
 ## Verify open-source eligibility
 
 Checks the named project's direct repository against GitHub, GitLab.com, or Codeberg metadata. A successful public repository check is required; no particular license is required.

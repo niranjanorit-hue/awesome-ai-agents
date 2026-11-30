@@ -21,8 +21,6 @@ import (
 	"awesome-ai-agents/internal/projectdata"
 )
 
-const defaultRepository = "slavakurilyak/awesome-ai-agents"
-
 type actor struct {
 	ID    int64  `json:"id"`
 	Login string `json:"login"`
@@ -155,7 +153,8 @@ func run(args []string) error {
 // metadata, so a direct-addition submitter does not have to copy their username
 // into the contribution ledger by hand.
 func recordDirectPR(root, projectName string, number int) error {
-	requestURL := fmt.Sprintf("https://api.github.com/repos/%s/pulls/%d", defaultRepository, number)
+	repository := contributions.CatalogRepository()
+	requestURL := fmt.Sprintf("https://api.github.com/repos/%s/pulls/%d", repository, number)
 	request, err := http.NewRequest(http.MethodGet, requestURL, nil)
 	if err != nil {
 		return err
@@ -180,7 +179,7 @@ func recordDirectPR(root, projectName string, number int) error {
 	if pr.Number != number || pr.State != "open" || pr.MergedAt != nil {
 		return fmt.Errorf("pull request #%d must be open and unmerged before recording its submitter", number)
 	}
-	expectedURL := fmt.Sprintf("https://github.com/%s/pull/%d", defaultRepository, number)
+	expectedURL := fmt.Sprintf("https://github.com/%s/pull/%d", repository, number)
 	if pr.HTMLURL != expectedURL || pr.User.ID <= 0 || pr.User.Login == "" {
 		return fmt.Errorf("pull request #%d has incomplete or unexpected author metadata", number)
 	}
@@ -402,10 +401,7 @@ func validate(root, project string) error {
 }
 
 func backfill(root string) error {
-	repository := strings.TrimSpace(os.Getenv("GITHUB_REPOSITORY"))
-	if repository == "" {
-		repository = defaultRepository
-	}
+	repository := contributions.CatalogRepository()
 	parts := strings.Split(repository, "/")
 	if len(parts) != 2 || parts[0] == "" || parts[1] == "" || strings.ContainsAny(repository, "?# ") {
 		return errors.New("GITHUB_REPOSITORY must be owner/repo")

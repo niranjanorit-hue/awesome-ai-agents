@@ -11,7 +11,7 @@ body:
         have at least one substantive, non-automated commit within the six months before
         review. Hosted products without their own qualifying public repository are not
         eligible. Submissions are reviewed for fit and evidence.
-        The optional [Curation skill](https://github.com/slavakurilyak/awesome-ai-agents/tree/main/skills/awesome-ai-agents-curation)
+        The optional [Curation skill](https://github.com/niranjanorit-hue/awesome-ai-agents/tree/main/skills/awesome-ai-agents-curation)
         can help prepare your answers.
   - type: input
     id: project

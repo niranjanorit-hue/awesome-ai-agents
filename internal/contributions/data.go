@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/url"
+	"os"
 	"regexp"
 	"strings"
 	"time"
@@ -143,7 +144,7 @@ func repositoryIssueURL(raw string) bool {
 		return false
 	}
 	parts := strings.Split(strings.Trim(u.Path, "/"), "/")
-	return len(parts) == 4 && strings.EqualFold(parts[0], "slavakurilyak") && strings.EqualFold(parts[1], "awesome-ai-agents") && (parts[2] == "issues" || parts[2] == "pull")
+	return len(parts) == 4 && acceptedRepository(parts[0], parts[1]) && (parts[2] == "issues" || parts[2] == "pull")
 }
 
 func repositoryPullURL(raw string) bool {
@@ -152,7 +153,30 @@ func repositoryPullURL(raw string) bool {
 		return false
 	}
 	parts := strings.Split(strings.Trim(u.Path, "/"), "/")
-	return len(parts) == 4 && strings.EqualFold(parts[0], "slavakurilyak") && strings.EqualFold(parts[1], "awesome-ai-agents") && parts[2] == "pull"
+	return len(parts) == 4 && acceptedRepository(parts[0], parts[1]) && parts[2] == "pull"
+}
+
+// UpstreamRepository is the original catalog. Its issues and pull requests
+// stay valid evidence in every fork, because the existing credits point there.
+const UpstreamRepository = "slavakurilyak/awesome-ai-agents"
+
+var repositoryName = regexp.MustCompile(`^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$`)
+
+// CatalogRepository returns the owner/repo this copy of the catalog is
+// maintained in: CATALOG_REPOSITORY if set, then GITHUB_REPOSITORY (set by
+// GitHub Actions), then the upstream repository. Invalid values are ignored.
+func CatalogRepository() string {
+	for _, key := range []string{"CATALOG_REPOSITORY", "GITHUB_REPOSITORY"} {
+		if value := strings.TrimSpace(os.Getenv(key)); repositoryName.MatchString(value) {
+			return value
+		}
+	}
+	return UpstreamRepository
+}
+
+func acceptedRepository(owner, repo string) bool {
+	candidate := owner + "/" + repo
+	return strings.EqualFold(candidate, UpstreamRepository) || strings.EqualFold(candidate, CatalogRepository())
 }
 
 func httpsURL(raw string) bool {

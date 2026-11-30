@@ -60,3 +60,30 @@ func TestRequireSubmitterRejectsProjectWithoutCredit(t *testing.T) {
 		t.Fatal("RequireSubmitter accepted a project that is not in the catalog")
 	}
 }
+
+func TestCatalogRepositoryAcceptsForkAndUpstreamEvidence(t *testing.T) {
+	t.Setenv("GITHUB_REPOSITORY", "")
+	t.Setenv("CATALOG_REPOSITORY", "")
+	if got := CatalogRepository(); got != UpstreamRepository {
+		t.Fatalf("CatalogRepository() = %q, want upstream default", got)
+	}
+	t.Setenv("CATALOG_REPOSITORY", "example/my-catalog")
+	if got := CatalogRepository(); got != "example/my-catalog" {
+		t.Fatalf("CatalogRepository() = %q, want CATALOG_REPOSITORY", got)
+	}
+	for _, raw := range []string{
+		"https://github.com/example/my-catalog/pull/3",
+		"https://github.com/slavakurilyak/awesome-ai-agents/pull/11",
+	} {
+		if !repositoryPullURL(raw) {
+			t.Errorf("repositoryPullURL(%q) = false, want true", raw)
+		}
+	}
+	if repositoryPullURL("https://github.com/someone-else/awesome-ai-agents/pull/1") {
+		t.Error("repositoryPullURL accepted a pull request from an unrelated repository")
+	}
+	t.Setenv("CATALOG_REPOSITORY", "not a repo")
+	if got := CatalogRepository(); got != UpstreamRepository {
+		t.Fatalf("CatalogRepository() = %q, want invalid value ignored", got)
+	}
+}
