@@ -1,10 +1,10 @@
 ## Contribution checklist
 
-- [ ] I reviewed the [contribution guide](https://github.com/slavakurilyak/awesome-ai-agents/blob/main/CONTRIBUTING.md).
+- [ ] I reviewed the [contribution guide](https://github.com/niranjanorit-hue/awesome-ai-agents/blob/main/CONTRIBUTING.md).
 - [ ] For each new project, I assigned its stable ID and ran `go run ./cmd/verify-forge-repositories --project "Project name"`, `go run ./cmd/validate-data --project "Project name"`, `go run ./cmd/contributions validate --project "Project name"`, `go run ./cmd/contributions validate`, and `go run ./cmd/generate-readme`. The maintainer records and verifies the submitter from GitHub PR metadata before merge.
 - [ ] Every third-party project added has a direct public repository on GitHub, GitLab.com, or Codeberg; no particular license is required.
 - [ ] Every third-party project added has at least one substantive, non-automated commit to its default branch within the six months before review.
-- [ ] I used the optional [Awesome AI Agents Curation skill](https://github.com/slavakurilyak/awesome-ai-agents/tree/main/skills/awesome-ai-agents-curation) to prepare or review this contribution.
+- [ ] I used the optional [Awesome AI Agents Curation skill](https://github.com/niranjanorit-hue/awesome-ai-agents/tree/main/skills/awesome-ai-agents-curation) to prepare or review this contribution.
 - [ ] If this PR changes files under `skills/`, those changes are intentional and described below.
 
 Using the skill is encouraged but not required. Contributions that follow `CONTRIBUTING.md` are welcome either way.

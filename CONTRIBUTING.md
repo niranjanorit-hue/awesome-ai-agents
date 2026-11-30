@@ -4,7 +4,7 @@ Thanks for helping people discover useful open-source AI agent projects. Project
 
 ## Recommend a project
 
-Open a [project submission issue](https://github.com/slavakurilyak/awesome-ai-agents/issues/new?template=project-submission.yml). Issues are the preferred path for founders because they let the maintainer review the project before changing the dataset. Include:
+Open a [project submission issue](https://github.com/niranjanorit-hue/awesome-ai-agents/issues/new?template=project-submission.yml). Issues are the preferred path for founders because they let the maintainer review the project before changing the dataset. Include:
 
 - Project name and a concise description of what it does.
 - The direct URL of the project's public repository on GitHub, GitLab.com, or Codeberg. A website, organization profile, integration, or client library alone does not qualify.
@@ -64,4 +64,4 @@ Every listing shows **Submitted by** and **Maintained by**. Where a role has not
 
 For an individual submission, run `go run ./cmd/verify-forge-repositories --project "Project name"` and `go run ./cmd/validate-data --project "Project name"`; do not make live checks for unrelated catalog entries. Require a successful public-repository result on GitHub, GitLab.com, or Codeberg. No specific license is required. Check the repository's default-branch commit history and require at least one substantive, non-automated commit dated within the six months before review. Do not rely on the forge profile's `updated_at` timestamp, stars, or bot-only dependency/metadata changes. If the submission has no direct qualifying repository, the forge check fails, the repository is private or inaccessible, or the activity window is exceeded, it does not meet the contribution rules and may be closed. Then review project behavior, category fit, duplicates, and presentation. Run full-catalog live audits only when specifically requested, using `--all`.
 
-The list is curated to help readers discover projects. Listings provide an opportunity for discovery, not a guaranteed outcome. For consulting on building or deploying AI agents, see [Hire Me](https://cal.com/slavakurilyak/discovery-call).
+The list is curated to help readers discover projects. Listings provide an opportunity for discovery, not a guaranteed outcome.
