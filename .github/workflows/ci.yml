@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, test and validate catalog
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Check formatting
+        run: |
+          unformatted="$(gofmt -l ./cmd ./internal)"
+          if [ -n "$unformatted" ]; then
+            echo "Run gofmt -w on:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        run: go test ./...
+
+      - name: Validate catalog data (offline)
+        run: go run ./cmd/validate-data --offline
+
+      - name: Validate contribution ledger
+        run: go run ./cmd/contributions validate
+
+      - name: Check README is regenerated
+        run: |
+          go run ./cmd/generate-readme
+          if ! git diff --quiet -- README.md; then
+            echo "README.md is out of date. Run: go run ./cmd/generate-readme"
+            git diff --stat -- README.md
+            exit 1
+          fi
