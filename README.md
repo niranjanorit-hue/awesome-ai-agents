@@ -608,7 +608,7 @@ Pick a category, open it, and choose a project to jump straight to its listing. 
 </details>
 
 <details>
-<summary>💻 Operating System (OS) (10)</summary>
+<summary>💻 Operating System (OS) (9)</summary>
 <ul>
 <li><a href="#archon-os">Archon OS</a></li>
 <li><a href="#corvinos">CorvinOS</a></li>

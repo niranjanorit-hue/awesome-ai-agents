@@ -2,6 +2,7 @@ package projectdata
 
 import (
 	"encoding/json"
+	"strings"
 	"testing"
 )
 
@@ -62,5 +63,22 @@ func TestProjectUnmarshalAcceptsLegacyPublicRepositoryKey(t *testing.T) {
 	}
 	if !legacy.HasPublicRepository || !current.HasPublicRepository {
 		t.Fatalf("legacy=%v current=%v, want both true", legacy.HasPublicRepository, current.HasPublicRepository)
+	}
+}
+
+func TestValidateRejectsDuplicateEntry(t *testing.T) {
+	description := "An agent with observable behavior."
+	entry := Project{
+		ID:      "dup-agent-12345678",
+		Project: "Dup Agent", ProjectDescription: &description, HasPublicRepository: true,
+		Categories: []string{"AI Agents"}, Sources: []Source{{Source: "github", SourceURL: "https://github.com/example/dup-agent", RepositoryStatus: "active", RepositoryCheckedAt: "2026-09-24T12:00:00Z"}},
+	}
+	d := Data{Agents: []Project{entry, entry}}
+	err := Validate(d)
+	if err == nil {
+		t.Fatal("Validate() accepted the same project listed twice")
+	}
+	if !strings.Contains(err.Error(), "duplicate entry") {
+		t.Fatalf("Validate() error = %q, want a duplicate-entry message", err)
 	}
 }
