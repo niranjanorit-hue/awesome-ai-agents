@@ -2235,7 +2235,7 @@
       "project_description": "Langchain integrates various providers like Anthropic, AWS, and OpenAI, and offers tools for components such as LLMs, chat models, and data analysis, supporting functionalities from Alpha Vantage to YouTube",
       "has_public_repository": true,
       "categories": [
-        "Function Calling"
+        "Tool Calling (Function Calling)"
       ],
       "sources": [
         {
@@ -2261,7 +2261,7 @@
       "project_description": "Langchain features VectorDBQAChain, which integrates LLMs and vector databases into agent tools for enhanced question-answering capabilities by leveraging data ingested into vector stores",
       "has_public_repository": true,
       "categories": [
-        "Function Calling"
+        "Tool Calling (Function Calling)"
       ],
       "sources": [
         {
@@ -2287,7 +2287,7 @@
       "project_description": "LlamaIndex offers a variety of tools for building data agents, with top downloads including IonicShoppingToolSpec, OpenAPIToolSpec, WikipediaToolSpec, GmailToolSpec, and GoogleCalendarToolSpec, enabling seamless integration with user-defined functions, query engines, and third-party services",
       "has_public_repository": true,
       "categories": [
-        "Function Calling"
+        "Tool Calling (Function Calling)"
       ],
       "sources": [
         {
@@ -2318,7 +2318,7 @@
       "project_description": "TypeChat is a library that facilitates building natural language interfaces by using schema engineering as an alternative to traditional function calling in LLMs, avoiding JSON schema-based constraints",
       "has_public_repository": true,
       "categories": [
-        "Function Calling"
+        "Tool Calling (Function Calling)"
       ],
       "sources": [
         {

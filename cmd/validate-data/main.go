@@ -33,6 +33,15 @@ func main() {
 		fmt.Fprintln(os.Stderr, "ERROR:", err)
 		os.Exit(1)
 	}
+	categories, err := projectdata.LoadCategoryNames(root + "/awesome-categories.yaml")
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "ERROR: categories:", err)
+		os.Exit(1)
+	}
+	if err := projectdata.ValidateCategories(data, categories); err != nil {
+		fmt.Fprintln(os.Stderr, "ERROR:", err)
+		os.Exit(1)
+	}
 	creditData, err := contributions.Read(root + "/contributions.json")
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "ERROR: contribution data:", err)

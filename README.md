@@ -701,7 +701,7 @@ Pick a category, open it, and choose a project to jump straight to its listing. 
 </details>
 
 <details>
-<summary>🔧 Tool Calling (Function Calling) (36)</summary>
+<summary>🔧 Tool Calling (Function Calling) (40)</summary>
 <ul>
 <li><a href="#agent-trust-stack-mcp-server">Agent Trust Stack MCP Server</a></li>
 <li><a href="#agent-body">Agent-Body</a></li>
@@ -720,6 +720,9 @@ Pick a category, open it, and choose a project to jump straight to its listing. 
 <li><a href="#gcf-graph-compact-format">GCF (Graph Compact Format)</a></li>
 <li><a href="#github-mcp-server">GitHub MCP Server</a></li>
 <li><a href="#kubestellar-console">KubeStellar Console</a></li>
+<li><a href="#langchain-js-tools">LangChain JS Tools</a></li>
+<li><a href="#langchain-tools">LangChain Tools</a></li>
+<li><a href="#llamaindex-tools">LlamaIndex Tools</a></li>
 <li><a href="#local-agent">Local Agent</a></li>
 <li><a href="#mcp-slim">mcp-slim</a></li>
 <li><a href="#model-context-protocol">Model Context Protocol</a></li>
@@ -735,6 +738,7 @@ Pick a category, open it, and choose a project to jump straight to its listing. 
 <li><a href="#strata">Strata</a></li>
 <li><a href="#submilli">Submilli</a></li>
 <li><a href="#theloop">theloop</a></li>
+<li><a href="#typechat">TypeChat</a></li>
 <li><a href="#unified-ai-system">Unified AI System</a></li>
 <li><a href="#verified-action-protocol">Verified Action Protocol</a></li>
 <li><a href="#weave">Weave</a></li>
@@ -1020,16 +1024,6 @@ Pick a category, open it, and choose a project to jump straight to its listing. 
 <li><a href="#voltagegpu-cli">VoltageGPU CLI</a></li>
 <li><a href="#wa-mcp">WA MCP</a></li>
 <li><a href="#xmcp-docs">xmcp Docs</a></li>
-</ul>
-</details>
-
-<details>
-<summary>Function Calling (4)</summary>
-<ul>
-<li><a href="#langchain-js-tools">LangChain JS Tools</a></li>
-<li><a href="#langchain-tools">LangChain Tools</a></li>
-<li><a href="#llamaindex-tools">LlamaIndex Tools</a></li>
-<li><a href="#typechat">TypeChat</a></li>
 </ul>
 </details>
 
@@ -4565,7 +4559,7 @@ Here's an awesome list of AI agents:
 <div><a href="https://github.com/langchain-ai/langchainjs"><img src="https://img.shields.io/badge/Repository-Public-green" alt="Repository verification"></a> <a href="https://github.com/langchain-ai/langchainjs"><img src="https://img.shields.io/github/stars/langchain-ai/langchainjs?style=social" alt="GitHub stars"></a></div>
 <p class="project-provenance"><strong>Submitted by:</strong> <em>not yet recovered from repository history</em> · <strong>Maintained by:</strong> <em>not yet verified</em> · <strong>Repository owner:</strong> <a href="https://github.com/langchain-ai">@langchain-ai</a></p>
 <p>⭐ 18,246 stars · Growth: 9d +19 stars (+0.1%)</p>
-<p> Function Calling</p>
+<p>🔧 Tool Calling (Function Calling)</p>
 
 <p>Langchain features VectorDBQAChain, which integrates LLMs and vector databases into agent tools for enhanced question-answering capabilities by leveraging data ingested into vector stores</p>
 
@@ -4576,7 +4570,7 @@ Here's an awesome list of AI agents:
 <div><a href="https://github.com/langchain-ai/langchain/"><img src="https://img.shields.io/badge/Repository-Public-green" alt="Repository verification"></a> <a href="https://github.com/langchain-ai/langchain/"><img src="https://img.shields.io/github/stars/langchain-ai/langchain?style=social" alt="GitHub stars"></a></div>
 <p class="project-provenance"><strong>Submitted by:</strong> <em>not yet recovered from repository history</em> · <strong>Maintained by:</strong> <em>not yet verified</em> · <strong>Repository owner:</strong> <a href="https://github.com/langchain-ai">@langchain-ai</a></p>
 <p>⭐ 147,421 stars · Growth: 9d +363 stars (+0.2%)</p>
-<p> Function Calling</p>
+<p>🔧 Tool Calling (Function Calling)</p>
 
 <p>Langchain integrates various providers like Anthropic, AWS, and OpenAI, and offers tools for components such as LLMs, chat models, and data analysis, supporting functionalities from Alpha Vantage to YouTube</p>
 
@@ -4742,7 +4736,7 @@ Here's an awesome list of AI agents:
 <div><a href="https://github.com/run-llama/llama_index"><img src="https://img.shields.io/badge/Repository-Public-green" alt="Repository verification"></a> <a href="https://github.com/run-llama/llama_index"><img src="https://img.shields.io/github/stars/run-llama/llama_index?style=social" alt="GitHub stars"></a></div>
 <p class="project-provenance"><strong>Submitted by:</strong> <em>not yet recovered from repository history</em> · <strong>Maintained by:</strong> <em>not yet verified</em> · <strong>Repository owner:</strong> <a href="https://github.com/run-llama">@run-llama</a></p>
 <p>⭐ 52,404 stars · Growth: 9d +84 stars (+0.2%)</p>
-<p> Function Calling</p>
+<p>🔧 Tool Calling (Function Calling)</p>
 
 <p>LlamaIndex offers a variety of tools for building data agents, with top downloads including IonicShoppingToolSpec, OpenAPIToolSpec, WikipediaToolSpec, GmailToolSpec, and GoogleCalendarToolSpec, enabling seamless integration with user-defined functions, query engines, and third-party services</p>
 
@@ -7432,7 +7426,7 @@ Here's an awesome list of AI agents:
 <div><a href="https://github.com/microsoft/TypeChat"><img src="https://img.shields.io/badge/Repository-Public-green" alt="Repository verification"></a> <a href="https://github.com/microsoft/TypeChat"><img src="https://img.shields.io/github/stars/microsoft/TypeChat?style=social" alt="GitHub stars"></a></div>
 <p class="project-provenance"><strong>Submitted by:</strong> <em>not yet recovered from repository history</em> · <strong>Maintained by:</strong> <em>not yet verified</em> · <strong>Repository owner:</strong> <a href="https://github.com/microsoft">@microsoft</a></p>
 <p>⭐ 8,689 stars · Growth: 9d +2 stars (+0.0%)</p>
-<p> Function Calling</p>
+<p>🔧 Tool Calling (Function Calling)</p>
 
 <p>TypeChat is a library that facilitates building natural language interfaces by using schema engineering as an alternative to traditional function calling in LLMs, avoiding JSON schema-based constraints</p>
 

@@ -289,3 +289,38 @@ func ForgeRepository(raw string) (forge, path, canonical string, ok bool) {
 	canonical = strings.TrimSuffix(canonical, ".git")
 	return forge, path, canonical, true
 }
+
+// LoadCategoryNames returns the category names defined in awesome-categories.yaml.
+func LoadCategoryNames(path string) ([]string, error) {
+	var raw []struct {
+		Category string `yaml:"category"`
+	}
+	if err := ReadYAML(path, &raw); err != nil {
+		return nil, err
+	}
+	names := make([]string, 0, len(raw))
+	for _, c := range raw {
+		if name := strings.TrimSpace(c.Category); name != "" {
+			names = append(names, name)
+		}
+	}
+	return names, nil
+}
+
+// ValidateCategories reports the first project that uses a category missing
+// from the defined list, so typos and retired categories are caught before
+// they show up as stray sections in the README.
+func ValidateCategories(d Data, known []string) error {
+	defined := make(map[string]bool, len(known))
+	for _, name := range known {
+		defined[name] = true
+	}
+	for i, p := range d.Agents {
+		for _, c := range p.Categories {
+			if !defined[c] {
+				return fmt.Errorf("agents[%d] (%s) uses category %q, which is not defined in awesome-categories.yaml", i, p.Project, c)
+			}
+		}
+	}
+	return nil
+}

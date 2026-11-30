@@ -82,3 +82,28 @@ func TestValidateRejectsDuplicateEntry(t *testing.T) {
 		t.Fatalf("Validate() error = %q, want a duplicate-entry message", err)
 	}
 }
+
+func TestValidateCategoriesRejectsUndefinedCategory(t *testing.T) {
+	d := Data{Agents: []Project{{Project: "Typo Agent", Categories: []string{"AI Agents", "Function Caling"}}}}
+	if err := ValidateCategories(d, []string{"AI Agents", "Tool Calling (Function Calling)"}); err == nil {
+		t.Fatal("ValidateCategories() accepted an undefined category")
+	}
+	if err := ValidateCategories(d, []string{"AI Agents", "Function Caling"}); err != nil {
+		t.Fatalf("ValidateCategories() rejected defined categories: %v", err)
+	}
+}
+
+func TestCatalogCategoriesAreDefined(t *testing.T) {
+	root := Root()
+	d, err := LoadData(root + "/awesome-agents.json")
+	if err != nil {
+		t.Fatalf("LoadData: %v", err)
+	}
+	known, err := LoadCategoryNames(root + "/awesome-categories.yaml")
+	if err != nil {
+		t.Fatalf("LoadCategoryNames: %v", err)
+	}
+	if err := ValidateCategories(d, known); err != nil {
+		t.Fatal(err)
+	}
+}
